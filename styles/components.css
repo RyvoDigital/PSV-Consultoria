@@ -1,0 +1,293 @@
+/* ============================================================
+   PSV — Components
+   Buttons · Nav · Form · Cursor · Scroll Indicator
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════
+   BUTTON SYSTEM
+   ══════════════════════════════════════════════════════════ */
+
+.btn {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             0.625rem;
+  padding:         0.875rem 2rem;
+  font-family:     var(--font-body);
+  font-size:       var(--text-sm);
+  font-weight:     500;
+  letter-spacing:  0.01em;
+  text-decoration: none;
+  border:          1px solid currentColor;
+  cursor:          none;
+  transition:      background var(--duration-base) var(--ease-out-expo),
+                   color      var(--duration-base) var(--ease-out-expo),
+                   border-color var(--duration-base) var(--ease-out-expo),
+                   transform  100ms var(--ease-out-expo);
+  position:        relative;
+  overflow:        hidden;
+}
+
+.btn:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+
+/* Primary — near-black fill */
+.btn--primary {
+  background:   var(--color-text-primary);
+  color:        var(--color-bg);
+  border-color: var(--color-text-primary);
+}
+
+.btn--primary:hover {
+  background:   var(--color-accent);
+  border-color: var(--color-accent);
+  color:        var(--color-text-primary);
+}
+
+/* Ghost — transparent, primary border */
+.btn--ghost {
+  background:   transparent;
+  color:        var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.btn--ghost:hover {
+  background:   var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  color:        var(--color-bg);
+}
+
+/* Ghost on dark background (used in footer/why sections) */
+.btn--ghost-dark {
+  background:   transparent;
+  color:        var(--color-bg);
+  border-color: rgba(245, 240, 232, 0.3);
+}
+
+.btn--ghost-dark:hover {
+  background:   var(--color-bg);
+  color:        var(--color-text-primary);
+  border-color: var(--color-bg);
+}
+
+/* Button arrow icon */
+.btn__arrow {
+  width:      0.875rem;
+  height:     0.875rem;
+  transition: transform var(--duration-base) var(--ease-out-expo);
+}
+
+.btn:hover .btn__arrow {
+  transform: translate(3px, -3px);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   NAVIGATION COMPONENTS
+   ══════════════════════════════════════════════════════════ */
+
+.nav__logo {
+  font-family:    var(--font-display);
+  font-size:      1.5rem;
+  font-weight:    900;
+  letter-spacing: -0.02em;
+  color:          var(--color-text-primary);
+  text-decoration: none;
+  line-height:    1;
+}
+
+.nav__links {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-xl);
+}
+
+.nav__link {
+  font-family:    var(--font-mono);
+  font-size:      var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color:          var(--color-text-secondary);
+  text-decoration: none;
+  line-height:    1;
+  display:        inline-flex;
+  align-items:    center;
+  transition:     color var(--duration-fast) ease;
+}
+
+.nav__link:hover {
+  color: var(--color-text-primary);
+}
+
+/* Nav CTA button — slightly smaller */
+.nav__cta {
+  padding:     0.625rem 1.25rem;
+  font-size:   var(--text-xs);
+  letter-spacing: 0.06em;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   CURSOR FOLLOWER
+   ══════════════════════════════════════════════════════════ */
+
+.cursor-follower {
+  position:        fixed;
+  width:           8px;
+  height:          8px;
+  background:      var(--color-accent);
+  border-radius:   50%;
+  pointer-events:  none;
+  z-index:         9999;
+  transform:       translate(-50%, -50%);
+  transition:      width  0.3s var(--ease-out-expo),
+                   height 0.3s var(--ease-out-expo),
+                   opacity 0.3s ease;
+  opacity:         0; /* JS makes visible */
+}
+
+/* Cursor ring (secondary element) */
+.cursor-ring {
+  position:       fixed;
+  top:            0;
+  left:           0;
+  width:          36px;
+  height:         36px;
+  border:         1px solid rgba(196, 168, 130, 0.5);
+  border-radius:  50%;
+  pointer-events: none;
+  z-index:        9998;
+  transition:     width  0.4s var(--ease-out-expo),
+                  height 0.4s var(--ease-out-expo),
+                  opacity 0.3s ease,
+                  border-color 0.3s ease;
+  opacity:        0;
+}
+
+/* Cursor states via JS class on body */
+body.cursor-hover .cursor-follower {
+  width:   40px;
+  height:  40px;
+  opacity: 0.15;
+}
+
+body.cursor-hover .cursor-ring {
+  width:        56px;
+  height:       56px;
+  border-color: var(--color-accent);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   HERO SCROLL INDICATOR
+   ══════════════════════════════════════════════════════════ */
+
+.hero__scroll-indicator {
+  opacity: 0.45;
+}
+
+.hero__scroll-line {
+  width:            48px;
+  height:           1px;
+  background:       var(--color-text-primary);
+  transform-origin: left center;
+  animation:        scrollPulse 2.4s var(--ease-in-out-quart) infinite;
+}
+
+@keyframes scrollPulse {
+  0%   { transform: scaleX(0) translateX(0);    opacity: 0; }
+  40%  { transform: scaleX(1) translateX(0);    opacity: 1; }
+  70%  { transform: scaleX(1) translateX(0);    opacity: 1; }
+  100% { transform: scaleX(0) translateX(100%); opacity: 0; }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   FORM — Contact
+   ══════════════════════════════════════════════════════════ */
+
+.form {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-md);
+}
+
+.form__field {
+  display:        flex;
+  flex-direction: column;
+  gap:            0.5rem;
+}
+
+.form__label {
+  font-family:    var(--font-mono);
+  font-size:      var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color:          var(--color-text-secondary);
+}
+
+.form__input,
+.form__textarea {
+  padding:     1rem;
+  background:  transparent;
+  border:      1px solid var(--color-border-strong);
+  font-family: var(--font-body);
+  font-size:   var(--text-base);
+  color:       var(--color-text-primary);
+  transition:  border-color var(--duration-fast) ease;
+  width:       100%;
+  appearance:  none;
+}
+
+.form__input:focus-visible,
+.form__textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.form__input:focus,
+.form__textarea:focus {
+  border-color: var(--color-accent);
+}
+
+.form__input::placeholder,
+.form__textarea::placeholder {
+  color:   var(--color-text-secondary);
+  opacity: 0.45;
+}
+
+.form__textarea {
+  resize:     vertical;
+  min-height: 140px;
+  line-height: 1.6;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap:     var(--space-md);
+}
+
+.form__submit {
+  margin-top: var(--space-sm);
+  align-self: flex-start;
+}
+
+
+/* data-animate attributes are used as JS hooks only — no CSS hiding */
+
+
+/* ══════════════════════════════════════════════════════════
+   TOUCH / HOVER GUARD
+   Hover animations only on true pointer devices
+   ══════════════════════════════════════════════════════════ */
+
+@media not (hover: hover) {
+  .service-card:hover {
+    background: var(--color-surface);
+  }
+  .service-card:hover .service-card__arrow {
+    transform: none;
+  }
+}
